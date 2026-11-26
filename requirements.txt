@@ -1,0 +1,15 @@
+# Dependencias para Desafio_3.ipynb (Python 3.12, venv "pln")
+# Instalar con:  python -m pip install -r requirements.txt
+
+numpy
+pandas
+matplotlib
+scipy
+beautifulsoup4
+
+# Keras 3 + backend TensorFlow (TF >= 2.16 ya trae Keras 3; CPU en Windows nativo)
+tensorflow>=2.16
+keras>=3.0
+
+# Kernel de Jupyter para VS Code
+ipykernel

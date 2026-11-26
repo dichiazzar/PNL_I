@@ -42,3 +42,24 @@ pip install numpy pandas matplotlib gensim scikit-learn spacy plotly nbformat
 ```
 
 El corpus se descarga automáticamente en `data/` la primera vez que se ejecuta el notebook.
+
+## Desafío 3
+
+Notebook: [Desafio_3.ipynb](Desafio_3.ipynb)
+
+Modelo de lenguaje con tokenización por caracteres sobre *Cuentos de amor de locura y de muerte* de Horacio Quiroga ([textos.info](https://www.textos.info/horacio-quiroga/cuentos-de-amor-de-locura-y-de-muerte), ~287 000 caracteres).
+
+### Contenido
+
+1. **Preprocesamiento**: minúsculas, normalización de espacios y eliminación de caracteres poco frecuentes; vocabulario ordenado de caracteres.
+2. **Dataset many-to-many**: contexto de 100 caracteres, último 10 % del texto como validación (bloques sin solapamiento).
+3. **Arquitecturas**: SimpleRNN, LSTM y GRU con la misma cantidad de unidades, entrenadas con `rmsprop` y early stopping por perplejidad en validación.
+4. **Generación**: greedy search, beam search determinístico y beam search estocástico con distintas temperaturas.
+
+### Requisitos
+
+```bash
+pip install numpy pandas matplotlib scipy beautifulsoup4 tensorflow
+```
+
+El corpus se descarga automáticamente en `data/` la primera vez que se ejecuta el notebook.
