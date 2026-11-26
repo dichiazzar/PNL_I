@@ -56,10 +56,27 @@ Modelo de lenguaje con tokenización por caracteres sobre *Cuentos de amor de lo
 3. **Arquitecturas**: SimpleRNN, LSTM y GRU con la misma cantidad de unidades, entrenadas con `rmsprop` y early stopping por perplejidad en validación.
 4. **Generación**: greedy search, beam search determinístico y beam search estocástico con distintas temperaturas.
 
+### Archivos generados
+
+| Archivo | Contenido |
+|---|---|
+| `modelo_simplernn.keras` | Mejor modelo SimpleRNN (PPL de validación 6.38, época 14) |
+| `modelo_lstm.keras` | Mejor modelo LSTM (PPL de validación 5.41, época 19) |
+| `modelo_gru.keras` | Mejor modelo GRU (PPL de validación 5.21, época 11), usado para la generación con beam search |
+| `vocab_desafio3.json` | Vocabulario de 51 caracteres, en el orden que corresponde a los índices de los modelos |
+
+Cada `.keras` guarda el mejor modelo de su arquitectura según la perplejidad en validación. Permiten generar texto sin volver a entrenar (el entrenamiento completo tarda alrededor de una hora en CPU):
+
+```python
+import json, keras
+model = keras.models.load_model('modelo_gru.keras')
+chars_vocab = json.load(open('vocab_desafio3.json', encoding='utf-8'))
+```
+
 ### Requisitos
 
 ```bash
-pip install numpy pandas matplotlib scipy beautifulsoup4 tensorflow
+pip install -r requirements.txt
 ```
 
 El corpus se descarga automáticamente en `data/` la primera vez que se ejecuta el notebook.
